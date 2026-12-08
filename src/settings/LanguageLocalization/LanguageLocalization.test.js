@@ -14,7 +14,7 @@ import {
   waitFor,
 } from '@folio/jest-config-stripes/testing-library/react';
 
-import LanguageLocalization from './LanguageLocalization';
+import LanguageLocalization, { filterOptions } from './LanguageLocalization';
 import { useTenantLocale } from '../../queries';
 import Harness from '../../../test/jest/helpers/Harness';
 import buildStripes from '../../../test/jest/__mock__/stripesCore.mock';
@@ -208,5 +208,30 @@ describe('LanguageLocalization', () => {
       });
       await waitFor(() => expect(mockSetLocale).toHaveBeenCalledWith('en-US-u-nu-latn'));
     });
+  });
+});
+
+describe('filterOptions', () => {
+  const options = [
+    { label: 'English (United States)', value: 'en-US' },
+    { label: 'German', value: 'de' },
+    { label: 'Spanish', value: 'es' },
+  ];
+
+  it('should match options that contain the search term anywhere in the label', () => {
+    expect(filterOptions('ish', options)).toEqual([options[0], options[2]]);
+  });
+
+  it('should be case-insensitive', () => {
+    expect(filterOptions('GERMAN', options)).toEqual([options[1]]);
+  });
+
+  it('should return all options for an empty term', () => {
+    expect(filterOptions('', options)).toEqual(options);
+  });
+
+  it('should return an empty list when nothing matches or there are no options', () => {
+    expect(filterOptions('xyz', options)).toEqual([]);
+    expect(filterOptions('en')).toEqual([]);
   });
 });

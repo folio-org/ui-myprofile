@@ -10,7 +10,7 @@ import {
   Button,
   CommandList,
   PaneMenu,
-  Select,
+  Selection,
   defaultKeyboardShortcuts
 } from '@folio/stripes/components';
 import {
@@ -24,6 +24,13 @@ import { ConfigManager } from '@folio/stripes/smart-components';
 
 import { localesList } from './utils';
 import { useTenantLocale } from '../../queries';
+
+// case-insensitive "contains" search
+export const filterOptions = (searchTerm, options = []) => {
+  const term = searchTerm.toLowerCase();
+
+  return options.filter(({ label }) => label.toLowerCase().includes(term));
+};
 
 const fieldNames = {
   LOCALE: 'locale',
@@ -125,7 +132,8 @@ const LanguageLocalization = () => {
             name={fieldNames.LOCALE}
             label={intl.formatMessage({ id: 'ui-myprofile.settings.languageLocalization.fieldLocale.label' })}
             dataOptions={localesOptions}
-            component={Select}
+            component={Selection}
+            onFilter={filterOptions}
           />
         </ConnectedConfigManager>
       </TitleManager>
