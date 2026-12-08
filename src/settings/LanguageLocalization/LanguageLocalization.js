@@ -26,7 +26,7 @@ import { localesList } from './utils';
 import { useTenantLocale } from '../../queries';
 
 // case-insensitive "contains" search
-const filterOptions = (searchTerm, options = []) => {
+export const filterOptions = (searchTerm, options = []) => {
   const term = searchTerm.toLowerCase();
 
   return options.filter(({ label }) => label.toLowerCase().includes(term));
