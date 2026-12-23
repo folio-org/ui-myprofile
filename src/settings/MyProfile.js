@@ -6,6 +6,7 @@ import { TitleManager, useStripes } from '@folio/stripes/core';
 
 import ChangePassword from './ChangePassword';
 import AppListSettings from './AppOrderSettings';
+import Appearance from './Appearance';
 import LanguageLocalization from './LanguageLocalization';
 import useApplicationSettings from './useApplicationSettings';
 
@@ -38,6 +39,12 @@ const MyProfile = ({
       route: 'language-localization',
       label: <FormattedMessage id="ui-myprofile.settings.languageLocalization.label" />,
       component: LanguageLocalization,
+    })
+    .concat({
+      route: 'appearance',
+      label: <FormattedMessage id="ui-myprofile.settings.appearance.label" />,
+      component: Appearance,
+      perm: 'ui-myprofile.settings.appearance.manage',
     })
     .filter(Boolean);
 
