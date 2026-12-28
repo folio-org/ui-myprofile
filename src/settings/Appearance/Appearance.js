@@ -74,9 +74,9 @@ const AppearanceForm = ({ handleSubmit, pristine, submitting }) => {
           name={COLOR_SCHEME_KEY}
         >
           <RadioButton
-            id="color-scheme-os"
-            label={<FormattedMessage id="ui-myprofile.settings.appearance.colorScheme.os" />}
-            value={OS}
+            id="color-scheme-dark"
+            label={<FormattedMessage id="ui-myprofile.settings.appearance.colorScheme.dark" />}
+            value={DARK}
           />
           <RadioButton
             id="color-scheme-light"
@@ -84,9 +84,9 @@ const AppearanceForm = ({ handleSubmit, pristine, submitting }) => {
             value={LIGHT}
           />
           <RadioButton
-            id="color-scheme-dark"
-            label={<FormattedMessage id="ui-myprofile.settings.appearance.colorScheme.dark" />}
-            value={DARK}
+            id="color-scheme-os"
+            label={<FormattedMessage id="ui-myprofile.settings.appearance.colorScheme.os" />}
+            value={OS}
           />
         </Field>
       </Pane>
