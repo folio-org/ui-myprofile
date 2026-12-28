@@ -75,6 +75,20 @@
           "mod-settings.owner.write.stripes-core.prefs.manage"
         ],
         "visible": true
+      },
+      {
+        "permissionName": "ui-myprofile.settings.appearance.manage",
+        "displayName": "Settings (My profile): Can change your color scheme",
+        "subPermissions": [
+          "settings.myprofile.enabled",
+          "mod-settings.entries.collection.get",
+          "mod-settings.entries.item.post",
+          "mod-settings.entries.item.put",
+          "mod-settings.entries.item.delete",
+          "mod-settings.owner.read.stripes-core.prefs.manage",
+          "mod-settings.owner.write.stripes-core.prefs.manage"
+        ],
+        "visible": true
       }
     ],
     "links": {

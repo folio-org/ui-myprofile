@@ -37,6 +37,14 @@
   "settings.appNavOrder.save": "Save",
   "settings.appNavOrder.reset": "Reset to default",
   "settings.appNavOrder.newItem": "New",
+  "settings.appearance.label": "Appearance",
+  "settings.appearance.colorScheme": "Color scheme",
+  "settings.appearance.colorScheme.os": "Operating system",
+  "settings.appearance.colorScheme.light": "Light",
+  "settings.appearance.colorScheme.dark": "Dark",
+  "settings.appearance.save": "Save",
+  "settings.appearance.saveSuccess": "Color scheme has been successfully updated.",
+  "settings.appearance.saveError": "There was a problem saving the color scheme.",
   "permission.settings.enabled": "Settings (My profile): display list of settings pages",
   "permission.settings.change-password": "Settings (My profile): Can change your local password"
 }
