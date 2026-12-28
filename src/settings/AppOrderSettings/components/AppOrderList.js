@@ -74,24 +74,15 @@ export const getAnnouncementMessages = (draggable, formatMessage) => {
 // unique strings. When passing through dnd-kit logic, strings are present as the 'id'
 // of the active (dragged) object. The 'over' object represents the item that the active
 // element was dragged onto.
-export const dragEndHandler = (event, items, setItems, itemToString, setDraggable) => {
+export const dragEndHandler = (event, items, setItems, itemToString) => {
   const { active, over } = event;
 
   if (over && over?.id !== active?.id) {
-    setDraggable((listItems) => {
-      const oldIndex = listItems.indexOf(active.id);
-      const newIndex = listItems.indexOf(over.id);
+    const listItems = items.map(itemToString);
+    const oldIndex = listItems.indexOf(active.id);
+    const newIndex = listItems.indexOf(over.id);
 
-      const res = arrayMove(listItems, oldIndex, newIndex);
-
-      setItems(res.map((dn) => {
-        const itemIndex = items.findIndex(item => dn === itemToString(item));
-
-        return items[itemIndex];
-      }));
-
-      return res;
-    });
+    setItems(arrayMove(items, oldIndex, newIndex));
   }
 };
 
@@ -148,7 +139,7 @@ export const AppOrderList = ({
   }, [apps]);
 
   const handleDragEnd = useCallback((event) => {
-    dragEndHandler(event, items, setItems, itemToString, setDraggable);
+    dragEndHandler(event, items, setItems, itemToString);
   }, [setItems, items, itemToString]);
 
 
